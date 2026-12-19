@@ -524,7 +524,7 @@ if __name__ == '__main__':
             cluster_id = ''
             cluster = []
             for line in open(cluster_file, 'r', encoding='utf-8'):
-                for token in line.decode('utf-8').rstrip('\n').split():
+                for token in line.rstrip('\n').split():
                     # end of cluster reached, like </Keyword>
                     if token[0:2] == '</' and token[len(token)-1] == '>' and \
                        token.lstrip('</').rstrip('>') == cluster_id :
@@ -547,6 +547,8 @@ if __name__ == '__main__':
                         cluster = []
                     # general terms, like WEATHER / CAR / ...
                     else:
+                        if not case_sensitive:
+                            token = token.upper()
                         cluster.append(token)
         print()
         print(
